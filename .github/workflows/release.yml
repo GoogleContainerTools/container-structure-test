@@ -22,7 +22,7 @@ concurrency:
 
 env:
   GOTOOLCHAIN: local
-  GO_VERSION: '1.27.4'
+  GO_VERSION: '1.27.5'
 
 jobs:
   resolve:
