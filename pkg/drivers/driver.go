@@ -80,8 +80,19 @@ func convertSliceToMap(slice []string) map[string]string {
 	// convert slice to map for processing
 	res := make(map[string]string)
 	for _, slicePair := range slice {
+		if slicePair == "" {
+			continue
+		}
 		pair := strings.SplitN(slicePair, "=", 2)
-		res[pair[0]] = pair[1]
+		if len(pair) == 2 {
+			res[pair[0]] = pair[1]
+		} else {
+			// Docker may report a variable with no value, e.g. a
+			// container started with `-e EMPTY` when EMPTY is unset
+			// or empty. Treat it as set to the empty string rather
+			// than panicking on the missing value.
+			res[pair[0]] = ""
+		}
 	}
 	return res
 }
